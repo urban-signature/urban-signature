@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Urban Signature — Dress Distinctly</title>
+  <!-- Tailwind CSS for clean, responsive utility styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Playfair Display for a refined contemporary streetwear aesthetic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              dark: '#141413',
+              charcoal: '#222220',
+              stone: '#F5F3EF',
+              sand: '#E8E3DA',
+              accent: '#B4533C', // Warm terracotta accent
+              muted: '#6B6862',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Smooth scrolling & subtle custom animations */
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #FAF9F6;
+      color: #141413;
+      font-family: 'Inter', sans-serif;
+    }
+    .cart-drawer {
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .cart-overlay {
+      transition: opacity 0.3s ease;
+    }
+    .product-card:hover .garment-svg {
+      transform: translateY(-4px) scale(1.03);
+    }
+    .garment-svg {
+      transition: transform 0.35s ease;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.55s ease forwards;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brand-dark selection:text-white">
+
+  <!-- =========================================================
+       TOP ANNOUNCEMENT BAR
+  ========================================================== -->
+  <div class="bg-brand-dark text-white text-xs tracking-wide py-2 px-4 text-center">
+    Now delivering exclusively in <span class="font-semibold text-brand-sand">Hyderabad &amp; Chennai</span> • Free shipping on orders above ₹1,499
+  </div>
+
+  <!-- =========================================================
+       NAVIGATION BAR
+  ========================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-brand-sand">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Brand Wordmark -->
+      <a href="#home" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-lg bg-brand-dark text-white flex items-center justify-center font-serif font-bold text-lg tracking-tight group-hover:bg-brand-accent transition-colors">
+          US
+        </div>
+        <div class="leading-tight">
+          <div class="font-bold text-base sm:text-lg tracking-tight text-brand-dark uppercase">Urban Signature</div>
+          <div class="text-[10px] tracking-[0.22em] text-brand-muted uppercase">Dress Distinctly</div>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-brand-charcoal">
+        <a href="#home" class="hover:text-brand-accent transition-colors">Home</a>
+        <a href="#shop" class="hover:text-brand-accent transition-colors">Shop</a>
+        <a href="#about" class="hover:text-brand-accent transition-colors">About</a>
+        <a href="#contact" class="hover:text-brand-accent transition-colors">Contact</a>
+      </nav>
+
+      <!-- Cart & Mobile Menu Controls -->
+      <div class="flex items-center gap-3">
+        <button
+          id="openCartBtn"
+          aria-label="Open shopping cart"
+          class="relative flex items-center gap-2 bg-brand-stone hover:bg-brand-sand text-brand-dark px-3.5 py-2 rounded-full text-sm font-medium transition-colors"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span class="hidden sm:inline">Cart</span>
+          <span id="cartCount" class="bg-brand-dark text-white text-[11px] font-bold min-w-[20px] h-5 px-1.5 rounded-full flex items-center justify-center">0</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobileMenuBtn" aria-label="Toggle menu" class="md:hidden p-2 rounded-lg text-brand-dark hover:bg-brand-stone">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-brand-sand bg-white px-4 py-3 space-y-2 text-sm font-medium">
+      <a href="#home" class="block py-2 text-brand-charcoal hover:text-brand-accent mobile-nav-link">Home</a>
+      <a href="#shop" class="block py-2 text-brand-charcoal hover:text-brand-accent mobile-nav-link">Shop</a>
+      <a href="#about" class="block py-2 text-brand-charcoal hover:text-brand-accent mobile-nav-link">About</a>
+      <a href="#contact" class="block py-2 text-brand-charcoal hover:text-brand-accent mobile-nav-link">Contact</a>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       HERO SECTION
+  ========================================================== -->
+  <section id="home" class="relative overflow-hidden bg-brand-dark text-white">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(180,83,60,0.22),transparent_48%)]"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 relative z-10 grid lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-7 space-y-6 animate-fade-up">
+        <span class="inline-flex items-center gap-2 text-xs font-medium tracking-[0.2em] uppercase text-brand-sand bg-white/10 px-3.5 py-1.5 rounded-full">
+          <span class="w-1.5 h-1.5 rounded-full bg-brand-accent"></span>
+          Hyderabad &amp; Chennai Exclusive
+        </span>
+        <h1 class="font-serif text-4xl sm:text-6xl font-bold leading-tight tracking-tight">
+          Urban Signature<br />
+          <span class="italic font-normal text-brand-sand">Dress Distinctly.</span>
+        </h1>
+        <p class="text-base sm:text-lg text-neutral-300 max-w-xl leading-relaxed">
+          Clean silhouettes, rich everyday colors, and comfortable fits crafted for modern wardrobes. Explore our curated collection of signature <strong class="text-white">Shirts</strong> and <strong class="text-white">T-Shirts</strong> in sizes M to XXL.
+        </p>
+        <div class="flex flex-wrap items-center gap-3.5 pt-2">
+          <a href="#shop" class="inline-flex items-center justify-center bg-white text-brand-dark hover:bg-brand-sand px-7 py-3.5 rounded-full font-semibold text-sm transition-colors">
+            Shop Collection
+          </a>
+          <a href="https://wa.me/919884507515?text=Hi%20Urban%20Signature!%20I%20would%20like%20to%20browse%20your%20latest%20collection." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center border border-white/30 hover:border-white text-white px-6 py-3.5 rounded-full font-medium text-sm transition-colors">
+            Order on WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <!-- Hero Visual Showcase Card -->
+      <div class="lg:col-span-5">
+        <div class="bg-brand-charcoal/80 border border-white/10 rounded-3xl p-6 sm:p-8 shadow-2xl">
+          <div class="grid grid-cols-2 gap-4">
+            <div class="bg-[#B4533C]/15 border border-[#B4533C]/30 rounded-2xl p-4 text-center">
+              <div class="text-xs uppercase tracking-widest text-neutral-300 mb-2">Essential Shirt</div>
+              <div class="w-14 h-14 mx-auto rounded-full bg-[#B4533C] shadow-inner mb-2"></div>
+              <div class="text-sm font-semibold">Terracotta</div>
+            </div>
+            <div class="bg-[#556B2F]/20 border border-[#556B2F]/35 rounded-2xl p-4 text-center">
+              <div class="text-xs uppercase tracking-widest text-neutral-300 mb-2">Essential Shirt</div>
+              <div class="w-14 h-14 mx-auto rounded-full bg-[#556B2F] shadow-inner mb-2"></div>
+              <div class="text-sm font-semibold">Olive Green</div>
+            </div>
+            <div class="bg-[#1B263B]/40 border border-white/15 rounded-2xl p-4 text-center">
+              <div class="text-xs uppercase tracking-widest text-neutral-300 mb-2">Essential Shirt</div>
+              <div class="w-14 h-14 mx-auto rounded-full bg-[#1B263B] shadow-inner mb-2"></div>
+              <div class="text-sm font-semibold">Navy Blue</div>
+            </div>
+            <div class="bg-white/10 border border-white/15 rounded-2xl p-4 text-center">
+              <div class="text-xs uppercase tracking-widest text-neutral-300 mb-2">Heavyweight Tee</div>
+              <div class="w-14 h-14 mx-auto rounded-full bg-[#141413] border border-white/30 shadow-inner mb-2"></div>
+              <div class="text-sm font-semibold">Jet Black</div>
+            </div>
+          </div>
+          <p class="text-center text-xs text-neutral-400 mt-5 tracking-wide">
+            Sizes available across all styles: <span class="text-white font-semibold">M • L • XL • XXL</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PRODUCT CATALOG & FILTERING
+  ========================================================== -->
+  <section id="shop" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-accent mb-2">Our Collection</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-dark">Shirts &amp; T-Shirts</h2>
+        <p class="text-brand-muted text-sm sm:text-base mt-2">Select your size and add to cart, or order directly on WhatsApp.</p>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="inline-flex bg-brand-stone p-1.5 rounded-full border border-brand-sand self-start">
+        <button data-filter="all" class="filter-tab bg-brand-dark text-white px-5 py-2 rounded-full text-sm font-medium transition-all">All</button>
+        <button data-filter="shirts" class="filter-tab text-brand-muted hover:text-brand-dark px-5 py-2 rounded-full text-sm font-medium transition-all">Shirts</button>
+        <button data-filter="tshirts" class="filter-tab text-brand-muted hover:text-brand-dark px-5 py-2 rounded-full text-sm font-medium transition-all">T-Shirts</button>
+      </div>
+    </div>
+
+    <!-- Product Grid (Populated via JavaScript) -->
+    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+
+    <!-- Future Expansion Teaser Banner -->
+    <div class="mt-14 bg-brand-stone border border-brand-sand rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-accent">Coming Soon</span>
+        <h3 class="text-lg sm:text-xl font-bold text-brand-dark mt-1">More collections on the way.</h3>
+        <p class="text-sm text-brand-muted mt-1">We are currently focused on perfecting our Shirts and T-Shirts. Follow us on Instagram for upcoming drops.</p>
+      </div>
+      <a href="https://instagram.com/urban_signature_2026" target="_blank" rel="noopener noreferrer" class="shrink-0 bg-brand-dark text-white hover:bg-brand-charcoal px-6 py-3 rounded-full text-sm font-medium transition-colors">
+        Follow @urban_signature_2026
+      </a>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       ABOUT & SOCIAL / GOOGLE REVIEW LINKS
+  ========================================================== -->
+  <section id="about" class="bg-white border-y border-brand-sand py-16 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-6 space-y-4">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-accent">About Urban Signature</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-dark">Refined everyday essentials.</h2>
+        <p class="text-brand-muted leading-relaxed">
+          At <strong class="text-brand-dark">Urban Signature</strong>, we believe great style starts with well-fitted basics in colors that stand out without trying too hard. Whether you prefer a crisp everyday shirt or a relaxed heavyweight tee, every piece is designed to help you <em>Dress Distinctly</em>.
+        </p>
+        <div class="grid grid-cols-3 gap-4 pt-3">
+          <div class="bg-brand-stone rounded-2xl p-4">
+            <div class="font-bold text-lg text-brand-dark">M–XXL</div>
+            <div class="text-xs text-brand-muted mt-0.5">Inclusive Sizing</div>
+          </div>
+          <div class="bg-brand-stone rounded-2xl p-4">
+            <div class="font-bold text-lg text-brand-dark">2 Cities</div>
+            <div class="text-xs text-brand-muted mt-0.5">Hyd &amp; Chennai</div>
+          </div>
+          <div class="bg-brand-stone rounded-2xl p-4">
+            <div class="font-bold text-lg text-brand-dark">Direct</div>
+            <div class="text-xs text-brand-muted mt-0.5">WhatsApp &amp; DM</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Social & Google Business Profile Card -->
+      <div class="lg:col-span-6 bg-brand-stone border border-brand-sand rounded-3xl p-6 sm:p-8 space-y-5">
+        <h3 class="text-xl font-bold text-brand-dark">Connect &amp; Review Us</h3>
+        <p class="text-sm text-brand-muted">
+          Order via Instagram DM, stay updated on new arrivals, or share your feedback on our Google Business Profile.
+        </p>
+
+        <div class="space-y-3">
+          <!-- Instagram DM Button -->
+          <a
+            href="https://instagram.com/urban_signature_2026"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full flex items-center justify-between bg-brand-dark hover:bg-brand-charcoal text-white px-5 py-4 rounded-2xl transition-colors"
+          >
+            <div class="flex items-center gap-3">
+              <svg class="w-6 h-6 text-brand-sand" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+              </svg>
+              <div class="text-left">
+                <div class="text-sm font-semibold">Instagram • @urban_signature_2026</div>
+                <div class="text-xs text-neutral-300">DM to order &amp; see latest drops</div>
+              </div>
+            </div>
+            <span class="text-sm text-brand-sand">&rarr;</span>
+          </a>
+
+          <!-- Google Business Profile / Rate Us Button -->
+          <!-- TODO: Replace YOUR_GOOGLE_BUSINESS_LINK below with your actual Google Business Profile URL -->
+          <a
+            href="YOUR_GOOGLE_BUSINESS_LINK"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full flex items-center justify-between bg-white hover:bg-brand-sand/50 border border-brand-sand text-brand-dark px-5 py-4 rounded-2xl transition-colors"
+          >
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center font-bold text-sm">
+                ★
+              </div>
+              <div class="text-left">
+                <div class="text-sm font-semibold">Rate Us on Google</div>
+                <div class="text-xs text-brand-muted">View our Google Business Profile &amp; Reviews</div>
+              </div>
+            </div>
+            <span class="text-sm text-brand-muted">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FOOTER
+  ========================================================== -->
+  <footer id="contact" class="bg-brand-dark text-white pt-14 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-12 border-b border-white/10">
+      <div>
+        <div class="font-bold text-lg uppercase tracking-tight">Urban Signature</div>
+        <div class="text-xs uppercase tracking-[0.22em] text-brand-sand mt-0.5 mb-3">Dress Distinctly</div>
+        <p class="text-sm text-neutral-400 leading-relaxed">
+          Contemporary casual Shirts and T-Shirts in sizes M to XXL.
+        </p>
+      </div>
+
+      <div>
+        <h4 class="font-semibold text-sm uppercase tracking-wider text-brand-sand mb-3">Contact &amp; Orders</h4>
+        <ul class="space-y-2 text-sm text-neutral-300">
+          <li>
+            WhatsApp:
+            <a href="https://wa.me/919884507515" target="_blank" rel="noopener noreferrer" class="hover:text-white underline underline-offset-4">+91 98845 07515</a>
+          </li>
+          <li>
+            Instagram:
+            <a href="https://instagram.com/urban_signature_2026" target="_blank" rel="noopener noreferrer" class="hover:text-white underline underline-offset-4">@urban_signature_2026</a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-semibold text-sm uppercase tracking-wider text-brand-sand mb-3">Delivery Locations</h4>
+        <ul class="space-y-2 text-sm text-neutral-300">
+          <li>Hyderabad, Telangana</li>
+          <li>Chennai, Tamil Nadu</li>
+          <li class="text-xs text-neutral-500 pt-1">Currently serving these two cities only.</li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-semibold text-sm uppercase tracking-wider text-brand-sand mb-3">Quick Links</h4>
+        <ul class="space-y-2 text-sm text-neutral-300">
+          <li><a href="#home" class="hover:text-white">Home</a></li>
+          <li><a href="#shop" class="hover:text-white">Shop Shirts &amp; T-Shirts</a></li>
+          <li><a href="#about" class="hover:text-white">About Us</a></li>
+          <!-- TODO: Replace YOUR_GOOGLE_BUSINESS_LINK below -->
+          <li><a href="YOUR_GOOGLE_BUSINESS_LINK" target="_blank" rel="noopener noreferrer" class="hover:text-white">Google Business Profile</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-neutral-500 gap-2">
+      <span>&copy; 2026 Urban Signature. All rights reserved.</span>
+      <span>Dress Distinctly</span>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       SLIDE-OUT SHOPPING CART & CHECKOUT DRAWER
+  ========================================================== -->
+  <div id="cartOverlay" class="cart-overlay fixed inset-0 bg-black/50 z-50 opacity-0 pointer-events-none"></div>
+
+  <aside id="cartDrawer" class="cart-drawer fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl translate-x-full flex flex-col">
+    <!-- Drawer Header -->
+    <div class="px-5 py-4 border-b border-brand-sand flex items-center justify-between">
+      <div>
+        <h3 class="font-bold text-lg text-brand-dark">Your Bag</h3>
+        <p class="text-xs text-brand-muted">Delivery available in Hyderabad &amp; Chennai</p>
+      </div>
+      <button id="closeCartBtn" aria-label="Close cart" class="p-2 rounded-full hover:bg-brand-stone text-brand-dark">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Drawer Scrollable Body -->
+    <div class="flex-1 overflow-y-auto px-5 py-4 space-y-6">
+      <!-- Cart Items List -->
+      <div id="cartItemsContainer" class="space-y-4"></div>
+
+      <!-- Checkout Form (Shown when cart has items) -->
+      <form id="checkoutForm" class="hidden border-t border-brand-sand pt-5 space-y-3.5">
+        <h4 class="font-semibold text-sm uppercase tracking-wider text-brand-dark">Delivery Details</h4>
+
+        <div>
+          <label class="block text-xs font-medium text-brand-muted mb-1" for="custName">Full Name *</label>
+          <input id="custName" type="text" required placeholder="e.g., Arjun Reddy" class="w-full rounded-xl border border-brand-sand px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-dark" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-brand-muted mb-1" for="custPhone">Phone Number *</label>
+            <input id="custPhone" type="tel" required placeholder="10-digit number" class="w-full rounded-xl border border-brand-sand px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-dark" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-brand-muted mb-1" for="custCity">City (Service Area) *</label>
+            <select id="custCity" required class="w-full rounded-xl border border-brand-sand px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-dark">
+              <option value="Hyderabad">Hyderabad</option>
+              <option value="Chennai">Chennai</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-brand-muted mb-1" for="custAddress">Delivery Address *</label>
+          <textarea id="custAddress" rows="2" required placeholder="House/Flat no., Street, Area, Landmark" class="w-full rounded-xl border border-brand-sand px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-dark"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-brand-muted mb-1" for="paymentMethod">Payment Method</label>
+          <select id="paymentMethod" class="w-full rounded-xl border border-brand-sand px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-dark">
+            <option value="UPI / Online Payment">UPI / Online Payment (Confirm on WhatsApp)</option>
+            <option value="Cash on Delivery">Cash on Delivery (COD)</option>
+          </select>
+        </div>
+      </form>
+    </div>
+
+    <!-- Drawer Footer -->
+    <div id="cartFooter" class="hidden border-t border-brand-sand p-5 bg-brand-stone space-y-3">
+      <div class="flex items-center justify-between text-sm">
+        <span class="text-brand-muted">Subtotal</span>
+        <span id="cartSubtotal" class="font-bold text-lg text-brand-dark">₹0</span>
+      </div>
+      <button
+        id="placeOrderBtn"
+        type="button"
+        class="w-full bg-brand-dark hover:bg-brand-charcoal text-white py-3.5 rounded-full font-semibold text-sm transition-colors flex items-center justify-center gap-2"
+      >
+        Place Order via WhatsApp
+      </button>
+    </div>
+  </aside>
+
+  <!-- Toast Notification (Replaces alert) -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] bg-brand-dark text-white text-sm px-5 py-3 rounded-full shadow-xl opacity-0 pointer-events-none transition-all duration-300">
+    Added to bag
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT: STORE DATA, RENDERING, CART & WHATSAPP ORDER
+  ========================================================== -->
+  <script>
+    // =========================================================
+    // 1. STORE CONFIGURATION (Easy to edit!)
+    // =========================================================
+    const STORE_CONFIG = {
+      whatsappNumber: '919884507515',
+      instagramHandle: 'urban_signature_2026',
+      sizes: ['M', 'L', 'XL', 'XXL']
+    };
+
+    // =========================================================
+    // 2. PRODUCT CATALOG DATA
+    // To use real product photos later: add an `image: "https://..."` URL
+    // to any product below. When `image` is empty, a sleek color-matched
+    // garment preview SVG renders automatically.
+    // =========================================================
+    const PRODUCTS = [
+      // --- SHIRTS ---
+      { id: 'shirt-terracotta', category: 'shirts', name: 'Signature Casual Shirt', color: 'Terracotta Red', hex: '#B4533C', price: 999, image: '' },
+      { id: 'shirt-brown', category: 'shirts', name: 'Signature Casual Shirt', color: 'Dark Brown', hex: '#4A3728', price: 999, image: '' },
+      { id: 'shirt-olive', category: 'shirts', name: 'Signature Casual Shirt', color: 'Olive Green', hex: '#556B2F', price: 999, image: '' },
+      { id: 'shirt-black', category: 'shirts', name: 'Signature Casual Shirt', color: 'Black', hex: '#181818', price: 999, image: '' },
+      { id: 'shirt-orange', category: 'shirts', name: 'Signature Casual Shirt', color: 'Orange', hex: '#D96B27', price: 999, image: '' },
+      { id: 'shirt-maroon', category: 'shirts', name: 'Signature Casual Shirt', color: 'Maroon', hex: '#6B1F2A', price: 999, image: '' },
+      { id: 'shirt-red', category: 'shirts', name: 'Signature Casual Shirt', color: 'Red', hex: '#B91C1C', price: 999, image: '' },
+      { id: 'shirt-navy', category: 'shirts', name: 'Signature Casual Shirt', color: 'Navy Blue', hex: '#1B263B', price: 999, image: '' },
+
+      // --- T-SHIRTS ---
+      { id: 'tshirt-black', category: 'tshirts', name: 'Urban Heavyweight Tee', color: 'Jet Black', hex: '#141413', price: 699, image: '' },
+      { id: 'tshirt-white', category: 'tshirts', name: 'Urban Heavyweight Tee', color: 'Crisp White', hex: '#F3F2EE', price: 699, image: '' },
+      { id: 'tshirt-olive', category: 'tshirts', name: 'Urban Heavyweight Tee', color: 'Olive Green', hex: '#556B2F', price: 699, image: '' },
+      { id: 'tshirt-beige', category: 'tshirts', name: 'Urban Heavyweight Tee', color: 'Warm Beige', hex: '#D6C7B2', price: 699, image: '' }
+    ];
+
+    // App State
+    let activeFilter = 'all';
+    const selectedSizes = {}; // Tracks selected size per product card
+    let cart = [];
+
+    // Initialize default size to 'M' for all products
+    PRODUCTS.forEach(p => { selectedSizes[p.id] = 'M'; });
+
+    // Format INR currency
+    const formatINR = amount => '₹' + amount.toLocaleString('en-IN');
+
+    // Generate clean color-matched SVG garment preview
+    function getGarmentSVG(category, hex) {
+      const strokeColor = hex.toUpperCase() === '#F3F2EE' ? '#D6D3CD' : 'rgba(255,255,255,0.18)';
+      if (category === 'shirts') {
+        return `
+          <svg class="garment-svg w-32 h-32 drop-shadow-md" viewBox="0 0 120 120" fill="none">
+            <path d="M38 22L20 34L12 62L28 67L34 48V102H86V48L92 67L108 62L100 34L82 22L69 30H51L38 22Z" fill="${hex}" stroke="${strokeColor}" stroke-width="2"/>
+            <path d="M51 30L60 40L69 30M60 40V102" stroke="${strokeColor}" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="60" cy="52" r="1.5" fill="rgba(255,255,255,0.65)"/>
+            <circle cx="60" cy="64" r="1.5" fill="rgba(255,255,255,0.65)"/>
+            <circle cx="60" cy="76" r="1.5" fill="rgba(255,255,255,0.65)"/>
+          </svg>
+        `;
+      }
+      return `
+        <svg class="garment-svg w-32 h-32 drop-shadow-md" viewBox="0 0 120 120" fill="none">
+          <path d="M39 24L18 38L12 58L29 64L34 48V100H86V48L91 64L108 58L102 38L81 24C76 32 44 32 39 24Z" fill="${hex}" stroke="${strokeColor}" stroke-width="2"/>
+          <path d="M44 26C50 36 70 36 76 26" stroke="${strokeColor}" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      `;
+    }
+
+    // Show non-blocking toast notification
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+      }, 2200);
+    }
+
+    // Render product catalog grid
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      const filtered = activeFilter === 'all'
+        ? PRODUCTS
+        : PRODUCTS.filter(p => p.category === activeFilter);
+
+      grid.innerHTML = filtered.map(product => {
+        const currentSize = selectedSizes[product.id];
+        const previewHTML = product.image
+          ? `<img src="${product.image}" alt="${product.name} - ${product.color}" class="w-full h-full object-cover" />`
+          : getGarmentSVG(product.category, product.hex);
+
+        const sizeButtons = STORE_CONFIG.sizes.map(size => `
+          <button
+            type="button"
+            onclick="selectSize('${product.id}', '${size}')"
+            class="px-2.5 py-1 rounded-lg text-xs font-semibold border transition-colors ${
+              currentSize === size
+                ? 'bg-brand-dark text-white border-brand-dark'
+                : 'bg-white text-brand-muted border-brand-sand hover:border-brand-dark'
+            }"
+          >
+            ${size}
+          </button>
+        `).join('');
+
+        return `
+          <div class="product-card bg-white rounded-3xl border border-brand-sand overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+            <div>
+              <!-- Image / SVG Preview Box -->
+              <div class="relative bg-brand-stone h-56 flex items-center justify-center overflow-hidden">
+                <span class="absolute top-3 left-3 text-[10px] uppercase tracking-widest font-semibold bg-white/90 text-brand-dark px-2.5 py-1 rounded-full">
+                  ${product.category === 'shirts' ? 'Shirt' : 'T-Shirt'}
+                </span>
+                ${previewHTML}
+              </div>
+
+              <!-- Details -->
+              <div class="p-4 sm:p-5 space-y-3">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <h3 class="font-semibold text-brand-dark text-sm sm:text-base">${product.name}</h3>
+                    <div class="flex items-center gap-1.5 mt-1">
+                      <span class="w-3 h-3 rounded-full border border-black/15" style="background-color: ${product.hex};"></span>
+                      <span class="text-xs text-brand-muted">${product.color}</span>
+                    </div>
+                  </div>
+                  <div class="font-bold text-brand-dark text-sm sm:text-base">${formatINR(product.price)}</div>
+                </div>
+
+                <!-- Size Selector -->
+                <div>
+                  <span class="block text-[11px] uppercase tracking-wider text-brand-muted mb-1.5">Size</span>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${sizeButtons}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="px-4 sm:px-5 pb-4 sm:pb-5 flex flex-col gap-2">
+              <button
+                type="button"
+                onclick="addToCart('${product.id}')"
+                class="w-full bg-brand-dark hover:bg-brand-charcoal text-white py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-colors"
+              >
+                Add to Cart
+              </button>
+              <button
+                type="button"
+                onclick="quickWhatsAppOrder('${product.id}')"
+                class="w-full bg-brand-stone hover:bg-brand-sand text-brand-dark py-2 rounded-full text-xs font-medium transition-colors"
+              >
+                Order via WhatsApp
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Select size for a product card
+    function selectSize(productId, size) {
+      selectedSizes[productId] = size;
+      renderProducts();
+    }
+
+    // Quick single-item WhatsApp order
+    function quickWhatsAppOrder(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      const size = selectedSizes[productId];
+      const text = `Hi Urban Signature! I would like to order:\n\n• ${product.name} (${product.color})\n• Size: ${size}\n• Price: ${formatINR(product.price)}\n\nPlease confirm availability.`;
+      window.open(`https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`, '_blank');
+    }
+
+    // Add item to cart
+    function addToCart(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      const size = selectedSizes[productId];
+      const existing = cart.find(item => item.id === productId && item.size === size);
+
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, size, qty: 1 });
+      }
+
+      updateCartUI();
+      showToast(`Added ${product.color} (${size}) to bag`);
+    }
+
+    // Update quantity
+    function changeQty(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      updateCartUI();
+    }
+
+    // Remove item from cart
+    function removeItem(index) {
+      cart.splice(index, 1);
+      updateCartUI();
+    }
+
+    // Render cart drawer contents & live badge
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      document.getElementById('cartCount').textContent = totalItems;
+      document.getElementById('cartSubtotal').textContent = formatINR(subtotal);
+
+      const container = document.getElementById('cartItemsContainer');
+      const checkoutForm = document.getElementById('checkoutForm');
+      const cartFooter = document.getElementById('cartFooter');
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12 text-brand-muted space-y-2">
+            <div class="text-3xl">🛍️</div>
+            <p class="font-medium text-brand-dark">Your bag is empty</p>
+            <p class="text-xs">Explore our Shirts and T-Shirts to get started.</p>
+          </div>
+        `;
+        checkoutForm.classList.add('hidden');
+        cartFooter.classList.add('hidden');
+        return;
+      }
+
+      checkoutForm.classList.remove('hidden');
+      cartFooter.classList.remove('hidden');
+
+      container.innerHTML = cart.map((item, idx) => `
+        <div class="flex items-center justify-between gap-3 bg-brand-stone p-3 rounded-2xl">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl border border-black/10 shrink-0" style="background-color: ${item.hex};"></div>
+            <div>
+              <div class="text-sm font-semibold text-brand-dark leading-tight">${item.name}</div>
+              <div class="text-xs text-brand-muted mt-0.5">${item.color} • Size ${item.size}</div>
+              <div class="text-xs font-semibold text-brand-dark mt-1">${formatINR(item.price)}</div>
+            </div>
+          </div>
+          <div class="flex flex-col items-end gap-2">
+            <button onclick="removeItem(${idx})" class="text-[11px] text-red-600 hover:underline">Remove</button>
+            <div class="flex items-center bg-white rounded-full border border-brand-sand">
+              <button onclick="changeQty(${idx}, -1)" class="w-6 h-6 flex items-center justify-center text-sm font-bold text-brand-dark">−</button>
+              <span class="w-6 text-center text-xs font-semibold">${item.qty}</span>
+              <button onclick="changeQty(${idx}, 1)" class="w-6 h-6 flex items-center justify-center text-sm font-bold text-brand-dark">+</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Open / Close Cart Drawer
+    const cartDrawer = document.getElementById('cartDrawer');
+    const cartOverlay = document.getElementById('cartOverlay');
+
+    function openCart() {
+      cartDrawer.classList.remove('translate-x-full');
+      cartOverlay.classList.remove('opacity-0', 'pointer-events-none');
+    }
+
+    function closeCart() {
+      cartDrawer.classList.add('translate-x-full');
+      cartOverlay.classList.add('opacity-0', 'pointer-events-none');
+    }
+
+    document.getElementById('openCartBtn').addEventListener('click', openCart);
+    document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+    cartOverlay.addEventListener('click', closeCart);
+
+    // Place Order via WhatsApp
+    document.getElementById('placeOrderBtn').addEventListener('click', () => {
+      const form = document.getElementById('checkoutForm');
+      if (!form.reportValidity()) return;
+
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const city = document.getElementById('custCity').value;
+      const address = document.getElementById('custAddress').value.trim();
+      const payment = document.getElementById('paymentMethod').value;
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      const itemsText = cart.map(item =>
+        `• ${item.name} (${item.color}, Size ${item.size}) x${item.qty} = ${formatINR(item.price * item.qty)}`
+      ).join('\n');
+
+      const message = [
+        `New Order — Urban Signature`,
+        ``,
+        `Items:`,
+        itemsText,
+        ``,
+        `Total: ${formatINR(subtotal)}`,
+        `Payment Method: ${payment}`,
+        ``,
+        `Customer Details:`,
+        `Name: ${name}`,
+        `Phone: ${phone}`,
+        `City: ${city}`,
+        `Address: ${address}`
+      ].join('\n');
+
+      window.open(`https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`, '_blank');
+    });
+
+    // Category filter tab listeners
+    document.querySelectorAll('.filter-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll('.filter-tab').forEach(b => {
+          b.classList.remove('bg-brand-dark', 'text-white');
+          b.classList.add('text-brand-muted');
+        });
+        btn.classList.add('bg-brand-dark', 'text-white');
+        btn.classList.remove('text-brand-muted');
+        renderProducts();
+      });
+    });
+
+    // Mobile menu toggle
+    const mobileMenu = document.getElementById('mobileMenu');
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Initial render
+    renderProducts();
+    updateCartUI();
+  </script>
+</body>
+</html>
